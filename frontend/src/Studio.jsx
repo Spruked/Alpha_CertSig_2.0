@@ -30,13 +30,11 @@ export default function Studio() {
     } catch {setMessage('The demonstration service could not be reached.')}
     finally {setBusy(false);setToken('')}
   }
-  return <div className="site-shell">
-    <header className="nav"><a className="brand" href="/"><img src="/alpha-crest.png" alt="Alpha CertSig Elite"/><span>ALPHA CERTSIG <em>ELITE</em></span></a><a className="nav-cta" href="/#licenses">Operator Version</a></header>
-    <main className="section container"><div className="section-heading"><p className="eyebrow"><span/> Operator-controlled workspace</p><h2>Experience the mint.<br/><i>Demonstration only.</i></h2><p>Generate a genuine AXIOM-signed, non-issued P13 KL certificate and marketplace-ready NFT image. This does not grant rights, register a certificate or mint a token. Use a fictional name unless the individual has authorized the demonstration.</p></div>
+  return <section className="container prose"><p>Generate an engine-rendered, demonstration-only P13 KL certificate and NFT image using temporary signing keys. No rights are granted, no certificate is registered, and no token is minted. Use a fictional name unless authorized.</p>
     <p role="status" className="lead">{status}</p>
     <form onSubmit={generate} style={{maxWidth:520,display:'grid',gap:16}}>
       <label>Demonstration operator name<input required maxLength={40} value={owner} onChange={e=>setOwner(e.target.value)} style={{display:'block',width:'100%',padding:12,marginTop:8}}/></label>
       <label>Operator demonstration access token<input required type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} style={{display:'block',width:'100%',padding:12,marginTop:8}}/></label>
       <button className="button primary" type="submit" disabled={!ready||busy}>{busy?'Generating…':'Generate demonstration package'}</button>
-    </form><p role="status" className="lead">{message}</p><a className="text-link" href="/">Return to Alpha CertSig →</a></main></div>
+    </form><p role="status" className="lead">{message}</p><a className="text-link" href="/">Return to Alpha CertSig →</a></section>
 }

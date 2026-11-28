@@ -10,3 +10,7 @@ backend/.apex-import-*/
 keys/
 output/
 vault/
+
+frontend/dist-ssr/
+backend/data/
+*.sqlite3

@@ -1,42 +1,44 @@
-# Alpha CertSig Elite — native migration candidate
+# Alpha CertSig Elite — unified native operator website
 
-Primary product: Operator Version, an independently operated Business-in-a-Box.
-Secondary product: direct certificate and NFT services when qualified.
-The Operator Version fulfillment target is a signed buyer-named certificate and personalized KL-NFT bound to the signed license; no IP ownership transfer is implied.
+Primary product: Operator Version, an independently operated Business-in-a-Box. Secondary product: direct certificate and NFT services when qualified. Intended fulfillment: signed buyer-named certificate and personalized KL-NFT bound to the signed license, without IP ownership transfer.
 
-## Native WSL development
+## Native WSL build and qualification
 
-From repository root, with Node compatible with the pinned Vite lock and Python 3.10+:
+Required stack: React + Vite + React Router + FastAPI. The deployed entry point, port 3700 and frontend/dist directory are preserved. 27 independently prerendered public URLs, a separate noindex demonstration studio and account entry routes. Private account routes are served only by FastAPI.
 
+From the repository root:
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r backend/requirements-dev.txt
 cd frontend
 npm ci
-npm run build
+npm test
+SITE_URL=https://alphacertsig.com npm run build
+npm run test:site
 cd ..
-python -m pytest backend/tests
+python -m pytest backend/tests backend/test_accounts.py backend/test_finance.py
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 3700
 ```
 
-FastAPI serves the built React/Vite site and API on port 3700. For hot reload run npm run dev in frontend separately. The existing Cloudflare hostname/origin remains unchanged. Do not expose or restart the site without owner approval.
+Do not start a second process on an occupied production port. Qualify in an isolated checkout and alternate port before authorized service updates. No containerization, tunnel changes, port changes or True Mark changes.
 
-## Independent APEX_DOC integration
+## Existing APEX_DOC integration
 
-The proprietary engine is not duplicated into this public website repository. The explicit local import makes a standalone runtime copy at backend/apex_doc, pinned to APEX_2.0 commit a963d4b3ad3d6150e6e814cda02064b2f5354f9e, without nested git or submodule. Review licensing before distribution.
-
+The deployed adapter and import script are preserved. The runtime engine copy is not committed. It remains pinned to APEX_2.0 commit a963d4b3ad3d6150e6e814cda02064b2f5354f9e. Preserve existing local copy; do not overwrite. For a new isolated checkout only:
 ```bash
 python scripts/install_apex_doc.py
 python -m pip install -r backend/apex_doc/requirements.txt
 ```
+The existing ALPHA_DEMO_TOKEN gate controls /studio demonstration. Keep disabled for public use until qualified. No authoritative issuance, minting, registration, rights grant or production keys. Never commit tokens or engine copies.
 
-To enable operator-only demonstration on a controlled local origin, set ALPHA_DEMO_TOKEN to a randomly generated secret of at least 32 ASCII characters in the server environment. Never commit or publish the token. Leave disabled for public deployment until access controls, rate limits and end-to-end tests are qualified. The /studio page calls the real engine to create a buyer-named, demonstration-only signed KL certificate and NFT image package. No real license is issued and no NFT is minted by this route.
+## Account and financing program
 
-Authoritative issuance, checkout, live multi-chain anchoring, CertSig registry, GOAT/APEX adapter and license-first smart contract minting are not implemented in this migration. Do not present them as operational. No customer production keys are used.
+Registration disabled by default. Enable only after approving privacy terms, verifying HTTPS origin, configuring a privately managed random 32-byte hex ACS_ACCOUNT_KEY, restricting ACS_DATA to the service account and qualifying security/operations. Never commit keys. The existing /api/health, /api/status, /api/demo/operator and /demo-record contracts remain; account status is separate at /api/account/status.
 
-## Preservation and release
+Local administrative review: python -m backend.admin verification-code EMAIL; python -m backend.admin list; python -m backend.admin review ACCOUNT; python -m backend.admin decide ACCOUNT DECISION. Deliver verification codes privately to actual mailbox. No automated email, password recovery or web admin console. Qualify proxy rate limits, backup, restore and key recovery before accepting real data.
 
-The existing homepage JSX was migrated and its original CSS extracted unchanged. The existing Next.js source is retained as reference; the active frontend is src/main.jsx with Vite. Alpha CertSig uses native deployment exclusively. Legacy Docker and NGINX deployment files have been removed. Cloudflare routing changes require owner approval and successful local validation. The previous main commit remains the recovery checkpoint. Validate native builds and real engine rendering before promotion or deployment.
+Calculator is illustrative until operator prices and discounts approved. Contract execution, live seat allocation, payments and license activation are not implemented. See docs/operator-program.md and draft installment agreement. An NFT image is not a minted token.
 
-Public terminology: NFT image, not art. An image is not a minted token.
+## Repository governance
+Main is the authoritative website branch after reconciliation. Both original histories are retained. Legacy Next.js and container files are not active and are removed from the merged tree. Do not independently develop conflicting long-lived branches. Deployment remains a separate, qualified action.

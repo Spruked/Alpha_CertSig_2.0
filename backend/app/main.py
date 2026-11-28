@@ -9,10 +9,10 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from .demo import engine_available, render_operator_demo
+from .. import accounts
 
 ROOT = Path(__file__).resolve().parents[2]
-DIST = ROOT / "frontend" / "dist"
-app = FastAPI(title="Alpha CertSig Elite", docs_url=None, redoc_url=None, openapi_url=None)
+app = accounts.APP
 demo_lock = Lock()
 
 
@@ -37,7 +37,8 @@ def status():
     return JSONResponse({"engine_installed": available,
                          "operator_demo_enabled": bool(demo_secret() and available),
                          "authoritative_issuance": False, "nft_minting": False,
-                         "checkout": False, "registry": False},
+                         "checkout": False, "registry": False,
+                         "account_service_enabled": accounts.ENABLED},
                         headers={"Cache-Control": "no-store"})
 
 
@@ -68,17 +69,5 @@ def demo_record(identifier: str):
     return JSONResponse({"status": "not_issued", "detail": "Demonstration only; no authoritative record is registered."}, status_code=410)
 
 
-@app.get("/{path:path}", include_in_schema=False)
-def frontend(path: str):
-    if path == "api" or path.startswith("api/"):
-        raise HTTPException(404)
-    if path in ("", "studio", "studio/"):
-        candidate = DIST / "index.html"
-    else:
-        candidate = (DIST / path).resolve()
-        if not candidate.is_relative_to(DIST.resolve()):
-            raise HTTPException(404)
-    if not candidate.is_file():
-        raise HTTPException(503 if path in ("", "studio", "studio/") else 404,
-                            "Frontend not built." if path in ("", "studio", "studio/") else "Not found.")
-    return FileResponse(candidate)
+# Register public static fallback after the account and original demo/API routes.
+app.add_api_route("/{path:path}", accounts.public_site, methods=["GET"], include_in_schema=False)
