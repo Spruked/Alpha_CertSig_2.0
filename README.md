@@ -23,14 +23,17 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 3700
 
 Do not start a second process on an occupied production port. Qualify in an isolated checkout and alternate port before authorized service updates. No containerization, tunnel changes, port changes or True Mark changes.
 
-## Existing APEX_DOC integration
+## Alpha CertSig APEX_DOC
 
-The deployed adapter and import script are preserved. The runtime engine copy is not committed. It remains pinned to APEX_2.0 commit a963d4b3ad3d6150e6e814cda02064b2f5354f9e. Preserve existing local copy; do not overwrite. For a new isolated checkout only:
+Alpha CertSig owns an independent, ordinary source directory at `backend/apex_doc/` within this repository. No Git submodule, nested .git directory, external runtime checkout or dependency on APEX_2.0 is required. The initial source snapshot is taken from the previously tested APEX_2.0 commit a963d4b3ad3d6150e6e814cda02064b2f5354f9e; subsequent changes to this copy belong to Alpha CertSig. Preserve its proprietary license and source provenance. Install its dependencies from the repository copy:
+
 ```bash
-python scripts/install_apex_doc.py
 python -m pip install -r backend/apex_doc/requirements.txt
 ```
-The existing ALPHA_DEMO_TOKEN gate controls /studio demonstration. Keep disabled for public use until qualified. No authoritative issuance, minting, registration, rights grant or production keys. Never commit tokens or engine copies.
+
+The existing ALPHA_DEMO_TOKEN gate controls /studio demonstration. Keep disabled for public use until qualified. No authoritative issuance, minting, registration, rights grant or production keys. Never commit secrets or production records.
+
+**Deployment caution:** the currently running checkout may have an ignored, locally imported `backend/apex_doc` directory. Before updating to main, preserve and compare that local copy in a separate secure backup. Do not force checkout, delete it or overwrite local changes. Qualify the merged release in a separate checkout first.
 
 ## Account and financing program
 

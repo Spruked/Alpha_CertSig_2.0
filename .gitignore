@@ -5,8 +5,6 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
-backend/apex_doc/
-backend/.apex-import-*/
 keys/
 output/
 vault/

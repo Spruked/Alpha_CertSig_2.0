@@ -1,0 +1,75 @@
+name: Reconcile Alpha CertSig standalone engine
+on:
+  push:
+    branches: [integration/operator-native]
+permissions:
+  contents: write
+concurrency:
+  group: alpha-certsig-one-time-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'Spruked/Alpha_CertSig_2.0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/operator-native
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: Spruked/APEX_2.0
+          ref: a963d4b3ad3d6150e6e814cda02064b2f5354f9e
+          path: .apex-source-import
+          persist-credentials: false
+      - name: Verify and import independent source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .apex-source-import rev-parse HEAD)" = a963d4b3ad3d6150e6e814cda02064b2f5354f9e
+          test ! -e backend/apex_doc
+          mkdir -p backend/apex_doc
+          git -C .apex-source-import archive HEAD | tar -x -C backend/apex_doc
+          rm -f backend/apex_doc/.gitignore backend/apex_doc/.gitmodules backend/apex_doc/.gitattributes
+          test -z "$(find backend/apex_doc -name .git -print -quit)"
+          test -f backend/apex_doc/LICENSE
+          test -f backend/apex_doc/axiom/__init__.py
+          test -f backend/apex_doc/profiles/certificates/standard.json
+          test -f backend/apex_doc/assets/fonts/OFL.txt || test -d backend/apex_doc/assets/fonts
+          python - <<'PY'
+          import hashlib, pathlib, subprocess
+          src=pathlib.Path(".apex-source-import")
+          dst=pathlib.Path("backend/apex_doc")
+          paths=subprocess.check_output(["git","-C",str(src),"ls-files","-z"]).decode().split("\0")
+          skip={".gitignore",".gitmodules",".gitattributes"}
+          verified=[]
+          for name in filter(None,paths):
+              if name in skip: continue
+              a=src/name; b=dst/name
+              if not a.is_file() or not b.is_file() or a.is_symlink() or b.is_symlink():
+                  raise SystemExit("Unexpected source entry: "+name)
+              if a.read_bytes()!=b.read_bytes():
+                  raise SystemExit("Snapshot mismatch: "+name)
+              verified.append(name)
+          assert len(verified)==156, len(verified)
+          print("Verified",len(verified),"byte-identical source files")
+          (dst/"SOURCE_PROVENANCE.txt").write_text("Initial source: Spruked/APEX_2.0\nCommit: a963d4b3ad3d6150e6e814cda02064b2f5354f9e\n156 source files verified byte-identical; repository metadata omitted.\nIndependent Alpha CertSig copy; no runtime Git dependency.\n")
+          PY
+          rm -rf .apex-source-import
+          git add backend/apex_doc
+          test "$(git ls-files backend/apex_doc | wc -l)" -eq 157
+          test -z "$(git ls-files --stage backend/apex_doc | grep '^160000 ' || true)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import standalone Alpha CertSig APEX_DOC source with verified provenance"
+          git push origin HEAD:refs/heads/integration/operator-native
+      - name: Fast-forward authoritative main without replacing history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 15a4e395edbab272f74c1cd46f757410c160e8d9
+          git merge-base --is-ancestor 2a6cb7582d8126962da1161c5ae30b64677822f5 HEAD
+          git merge-base --is-ancestor 12841848714d754aa361967458290c902a03c3bc HEAD
+          git push origin HEAD:refs/heads/main
+          echo "Authoritative main now points to $(git rev-parse HEAD)"

@@ -1,4 +1,4 @@
-"""Product adapter for the pinned local APEX_DOC/AXIOM copy."""
+"""Operator demonstration using Alpha CertSig\'s own APEX_DOC source."""
 import io
 import json
 from pathlib import Path
@@ -8,17 +8,15 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE = ROOT / "backend" / "apex_doc"
-PIN = "a963d4b3ad3d6150e6e814cda02064b2f5354f9e"
 
 
 def engine_available():
-    stamp = ENGINE / ".source-commit"
-    return (ENGINE / "axiom" / "__init__.py").is_file() and stamp.is_file() and stamp.read_text().strip() == PIN
+    return (ENGINE / "axiom" / "__init__.py").is_file() and (ENGINE / "profiles" / "certificates" / "standard.json").is_file()
 
 
 def render_operator_demo(owner: str) -> bytes:
     if not engine_available():
-        raise RuntimeError("Pinned engine not installed.")
+        raise RuntimeError("Alpha CertSig APEX_DOC source unavailable.")
     if str(ENGINE) not in sys.path:
         sys.path.insert(0, str(ENGINE))
     from axiom import AxiomEngine, IssueMode, load_config
