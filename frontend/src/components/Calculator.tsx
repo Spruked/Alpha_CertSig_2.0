@@ -1,4 +1,3 @@
-'use client'
 import {useState} from 'react'
 import {cents,quote,FEES} from '../lib/finance.mjs'
 const fmt=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100)

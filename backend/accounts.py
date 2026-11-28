@@ -401,6 +401,8 @@ def health():
 
 @APP.get("/{path:path}")
 def public_site(path:str):
+    if path.endswith("/") and path.strip("/"):
+        return RedirectResponse("/"+path.strip("/"),301)
     if path.startswith(("account/","api/","admin/")) or path in ("account","api","admin"):
         raise HTTPException(404,"Unavailable.")
     for candidate in ([DIST/"index.html"] if not path else [DIST/path,DIST/(path+".html"),DIST/path/"index.html"]):
