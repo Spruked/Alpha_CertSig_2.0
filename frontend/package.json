@@ -1,1 +1,21 @@
-{"name":"alphacertsig-website","private":true,"scripts":{"build":"next build"},"dependencies":{"next":"14.2.30","react":"18.3.1","react-dom":"18.3.1"},"devDependencies":{"@types/node":"20.17.30","@types/react":"18.3.18","@types/react-dom":"18.3.5","typescript":"5.8.3"}}
+{
+  "name": "alphacertsig-website",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "test": "node --test tests/finance.test.mjs",
+    "test:site": "node tests/site-audit.mjs"
+  },
+  "dependencies": {
+    "next": "14.2.30",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.30",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "typescript": "5.8.3"
+  }
+}

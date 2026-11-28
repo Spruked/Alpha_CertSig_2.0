@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {cents,quote} from '../app/lib/finance.mjs';
+test('exact cents and invalid input',()=>{assert.equal(cents('10000.01'),1000001);assert.equal(cents('1.234'),null);assert.equal(cents('-1'),null);assert.equal(cents('1e3'),null)});
+test('minimum applies to price only and fees are total',()=>{for(const [m,f] of [[6,38800],[12,68800],[18,98800]]){const q=quote(1000000,250000,m);assert.equal(q.fee,f);assert.equal(q.balance,750000+f);assert.equal(q.payment*(m-1)+q.finalPayment,q.balance);assert.equal(q.total,1000000+f)}});
+test('cash bypasses fees; cent rounding and lower bound',()=>{assert.equal(quote(1000001,1000001,18).fee,0);assert.throws(()=>quote(1000001,250000,6));assert.throws(()=>quote(1000000,250000,24));assert.throws(()=>quote(1000000,1000001,6));assert.equal(quote(1000001,250001,6).down,250001)});
