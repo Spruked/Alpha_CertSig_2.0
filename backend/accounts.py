@@ -83,7 +83,7 @@ def init():
         CREATE TABLE IF NOT EXISTS accounts(
           id TEXT PRIMARY KEY,email_hash TEXT UNIQUE NOT NULL,email BLOB NOT NULL,
           salt TEXT NOT NULL,password TEXT NOT NULL,verified INTEGER NOT NULL DEFAULT 0,
-          verification_hash TEXT,verification_expires INTEGER NOT NULL DEFAULT 0);
+          verification_hash TEXT,verification_expires INTEGER NOT NULL DEFAULT 0, preferences BLOB);
         CREATE TABLE IF NOT EXISTS sessions(
           token TEXT PRIMARY KEY,account TEXT NOT NULL REFERENCES accounts(id),
           csrf TEXT NOT NULL,expires INTEGER NOT NULL);
@@ -187,11 +187,13 @@ async def error_page(request,exc):
     return HTMLResponse("Request unavailable",status_code=exc.status_code)
 
 @APP.get("/account/register")
-def register_page():
+def register_page(request:Request):
     if not ENABLED:
         return page("Account registration","<p>Operator applications require a verified account. Registration is not currently open.</p>",503)
     require_enabled()
-    return page("Create an operator account","<p>Account creation is not operator approval. Do not send confidential intellectual property or identity documents here. A verification code must be delivered to your email through an authorized administrator.</p>"+form_tag("/account/register")+input_field("email","Email",kind="email",maxlength=254)+input_field("password","Password (12–128 characters)",kind="password",maxlength=128)+'<label><input type="checkbox" name="consent" value="yes" required> I acknowledge the applicable approved privacy notice and account terms.</label>'+close_form("Create account")+'<p><a href="/account/verify">Verify email</a></p>')
+    preference=preferences(request.query_params.get("down",""),request.query_params.get("term",""))
+    hidden='<input type="hidden" name="preferred_down" value="'+esc(preference.get("down",""))+'"><input type="hidden" name="preferred_term" value="'+esc(preference.get("term",""))+'">'
+    return page("Create an operator account","<p>Account creation is not operator approval. Do not send confidential intellectual property or identity documents here. A verification code must be delivered to your email through an authorized administrator.</p>"+form_tag("/account/register")+hidden+input_field("email","Email",kind="email",maxlength=254)+input_field("password","Password (12–128 characters)",kind="password",maxlength=128)+'<label><input type="checkbox" name="consent" value="yes" required> I acknowledge the applicable approved privacy notice and account terms.</label>'+close_form("Create account")+'<p><a href="/account/verify">Verify email</a></p>')
 
 @APP.post("/account/register")
 async def register(request:Request):
@@ -200,11 +202,12 @@ async def register(request:Request):
     throttle("register:"+secret_hash(request.client.host if request.client else "unknown"),20)
     if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",email) or len(email)>254 or not 12<=len(password)<=128 or f.get("consent")!="yes":
         raise HTTPException(400,"Valid email, password and acknowledgment required.")
+    pref=preferences(f.get("preferred_down",""),f.get("preferred_term",""))
     ident=secrets.token_hex(16); salt=secrets.token_hex(16)
     digest=password_hash(password,salt)
     with db() as c:
-        cur=c.execute("INSERT OR IGNORE INTO accounts(id,email_hash,email,salt,password) VALUES(?,?,?,?,?)",
-                      (ident,email_index(email),encrypt(email,ident+":email"),salt,digest))
+        cur=c.execute("INSERT OR IGNORE INTO accounts(id,email_hash,email,salt,password,preferences) VALUES(?,?,?,?,?,?)",
+                      (ident,email_index(email),encrypt(email,ident+":email"),salt,digest,encrypt(pref,ident+":preferences")))
         if cur.rowcount: event(c,ident,"registered","applicant")
     return page("Registration received","<p>If the account is eligible, an authorized administrator will arrange email verification. No operator authority has been granted.</p><a href='/account/verify'>Enter verification code</a>")
 
@@ -261,6 +264,12 @@ async def logout(request:Request):
 
 FIELDS={"legal_name":"Full legal name","phone":"Telephone","address":"Business / mailing address","business_name":"Business legal name or proposed name","dba":"DBA (if applicable)","entity":"Entity type","registration":"Registration number (if applicable)","jurisdiction":"Operating jurisdiction","experience":"Relevant professional experience","services":"Intended services and customer groups","technical":"Technical environment and readiness","capacity":"Repayment capacity summary (financing only)"}
 
+def preferences(down,term):
+    """Untrusted, nonbinding calculator preferences, never a purchase price."""
+    if re.fullmatch(r"[0-9]{1,10}",str(down)) and str(term) in ("6","12","18","0"):
+        return {"down":int(down),"term":int(term)}
+    return {}
+
 def get_application(account):
     with db() as c: return c.execute("SELECT * FROM applications WHERE account=?",(account,)).fetchone()
 
@@ -280,12 +289,23 @@ def account_section(section:str,request:Request):
         return page("Operator dashboard","<p>Application status: "+esc(status)+"</p><ul>"+links+"</ul>"+form_tag("/account/logout",s)+close_form("Sign out"))
     if section=="application":
         p=profile_for(row,ident)
+        if not row:
+            with db() as c: saved=c.execute("SELECT preferences FROM accounts WHERE id=?",(ident,)).fetchone()
+            pref=decrypt(saved["preferences"],ident+":preferences") if saved and saved["preferences"] else {}
+            if pref:
+                p["method"]="finance" if pref["term"] else "cash"
+                p["desired_down"]=format(pref["down"]/100,".2f")
+                p["desired_term"]=str(pref["term"] or 12)
         if status not in ("not started","draft","information_required"):
             return page("Operator application","<p>Application status: "+esc(status)+". Editing is closed during review.</p>")
         body=form_tag("/account/application",s)
         for k,label in FIELDS.items(): body+=input_field(k,label,p.get(k,""),required=k not in ("dba","registration","capacity"),maxlength=1000 if k in ("experience","services","technical","capacity") else 200)
         method=p.get("method","cash")
         body+='<label for="method">Purchase method</label><select id="method" name="method"><option value="cash"'+(" selected" if method=="cash" else "")+'>Paid in full</option><option value="finance"'+(" selected" if method=="finance" else "")+'>Financing</option></select>'
+        body+=input_field("desired_down","Proposed down payment in dollars (financing only)",p.get("desired_down",""),required=False,maxlength=12)
+        selected=p.get("desired_term","12")
+        body+='<label for="desired_term">Preferred term (financing only)</label><select id="desired_term" name="desired_term">'+"".join('<option value="'+str(n)+'"'+(" selected" if str(n)==selected else "")+'>'+str(n)+' months</option>' for n in (6,12,18))+"</select>"
+        body+='<p>These preferences are nonbinding. The minimum down payment will be calculated using the approved license price, not your illustrative calculator price.</p>'
         body+='<label><input type="checkbox" name="attest" value="yes" required> I attest that the information is accurate and acknowledge operator approval is discretionary and subject to applicable standards.</label>'
         return page("Operator application",body+close_form("Save application draft")+'<p><a href="/account/references">Financing references</a> · <a href="/account/application-status">Review and submit</a></p>')
     if section=="references":
@@ -305,7 +325,9 @@ def account_section(section:str,request:Request):
             body+='<p>Review your application and any financing references before submitting.</p>'+form_tag("/account/submit",s)+close_form("Submit for review")
         return page("Application status",body)
     if section=="financing":
-        return page("Financing agreement","<p>Minimum 25% of license price down. Six, twelve or eighteen months; total administrative fees $388, $688 or $988. No periodic interest. These fees are financing costs.</p><p>Binding quotes and contract execution are not enabled until commercial prices, terms and disclosures are approved.</p><a href='/payment-calculator'>Illustrative calculator</a>")
+        p=profile_for(row,ident)
+        summary="<p>Selected preference: "+esc(p.get("desired_term","not selected"))+" months; proposed down payment: $"+esc(p.get("desired_down","not selected"))+".</p>" if p.get("method")=="finance" else ""
+        return page("Financing agreement",summary+"<p>Minimum 25% of license price down. Six, twelve or eighteen months; total administrative fees $388, $688 or $988. No periodic interest. These fees are financing costs.</p><p>Binding quotes and contract execution are not enabled until commercial prices, terms and disclosures are approved.</p><a href='/payment-calculator'>Illustrative calculator</a>")
     if section=="agreements":
         return page("Operator agreements","<p>No executed agreements are available. Operator licensing and financing agreements require approved terms, human qualification and a qualified signature service.</p>")
     if section=="payments":
@@ -324,6 +346,11 @@ async def save_profile(request:Request):
         limit=1000 if k in ("experience","services","technical","capacity") else 200
         if len(v)>limit or (not v and k not in ("dba","registration","capacity")): raise HTTPException(400,"Complete required profile fields.")
     if method=="finance" and not p["capacity"]: raise HTTPException(400,"Repayment capacity summary required.")
+    if method=="finance":
+        desired=f.get("desired_down","").strip(); term=f.get("desired_term","12")
+        if (desired and not re.fullmatch(r"[0-9]{1,8}(?:\\.[0-9]{1,2})?",desired)) or term not in ("6","12","18"):
+            raise HTTPException(400,"Invalid financing preferences.")
+        p["desired_down"]=desired;p["desired_term"]=term
     p["method"]=method;p["attested"]=True
     with db() as c:
         c.execute("BEGIN IMMEDIATE")

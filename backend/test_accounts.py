@@ -25,7 +25,7 @@ class AccountTest(unittest.TestCase):
         self.assertEqual(self.client.post("/account/register",data={}).status_code,403)
     def test_registration_verification_application(self):
         email="synthetic@example.test";password="synthetic-long-password"
-        self.assertEqual(self.post("/account/register",dict(email=email,password=password,consent="yes")).status_code,200)
+        self.assertEqual(self.post("/account/register",dict(email=email,password=password,consent="yes",preferred_down="250000",preferred_term="18")).status_code,200)
         self.assertEqual(self.post("/account/login",dict(email=email,password=password)).status_code,400)
         with a.db() as c:
             row=c.execute("SELECT * FROM accounts").fetchone();ident=row["id"]
@@ -33,6 +33,7 @@ class AccountTest(unittest.TestCase):
             c.execute("UPDATE accounts SET verification_hash=?,verification_expires=? WHERE id=?",(a.secret_hash("test-code"),int(__import__("time").time())+300,ident))
         self.assertEqual(self.post("/account/verify",dict(email=email,code="test-code")).status_code,303)
         self.assertEqual(self.post("/account/login",dict(email=email,password=password)).status_code,303)
+        self.assertIn("2500.00",self.client.get("/account/application").text)
         with a.db() as c: csrf=c.execute("SELECT csrf FROM sessions").fetchone()[0]
         profile={k:"synthetic" for k in a.FIELDS}
         profile.update(method="finance",attest="yes",csrf=csrf)
