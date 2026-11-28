@@ -37,6 +37,6 @@ Authoritative issuance, checkout, live multi-chain anchoring, CertSig registry, 
 
 ## Preservation and release
 
-The existing homepage JSX was migrated and its original CSS extracted unchanged. The existing Next.js source and legacy Docker/NGINX files are retained as reference; the active frontend is now src/main.jsx with Vite. The old Docker recipe is not compatible with the new frontend package and must not be used. No new Docker build, tunnel or deployment is authorized. The previous main commit remains the recovery checkpoint. Validate native builds and real engine rendering before promotion or deployment.
+The existing homepage JSX was migrated and its original CSS extracted unchanged. The existing Next.js source is retained as reference; the active frontend is src/main.jsx with Vite. Alpha CertSig uses native deployment exclusively. Legacy Docker and NGINX deployment files have been removed. Cloudflare routing changes require owner approval and successful local validation. The previous main commit remains the recovery checkpoint. Validate native builds and real engine rendering before promotion or deployment.
 
 Public terminology: NFT image, not art. An image is not a minted token.
