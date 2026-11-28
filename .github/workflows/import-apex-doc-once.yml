@@ -57,10 +57,12 @@ jobs:
           PY
           rm -rf .apex-source-import
           git add backend/apex_doc
+          git add -f backend/apex_doc/legacy/apex_v1/.env.example
           test "$(git ls-files backend/apex_doc | wc -l)" -eq 157
           test -z "$(git ls-files --stage backend/apex_doc | grep '^160000 ' || true)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/import-apex-doc-once.yml
           git commit -m "Import standalone Alpha CertSig APEX_DOC source with verified provenance"
           git push origin HEAD:refs/heads/integration/operator-native
       - name: Fast-forward authoritative main without replacing history
