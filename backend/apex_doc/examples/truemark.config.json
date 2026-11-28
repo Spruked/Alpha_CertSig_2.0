@@ -1,0 +1,32 @@
+{
+  "schema_version": "axiom.config/1",
+  "issuer_id": "truemark-mint",
+  "brand": "../profiles/brands/truemark.json",
+  "certificate_profile": "../profiles/certificates/standard.json",
+  "paths": {
+    "frames_dir": "../assets/frames",
+    "output_dir": "../output",
+    "vault_dir": "../vault",
+    "classic_designs": "../profiles/designs/classic.json",
+    "fonts_dir": "../assets/fonts"
+  },
+  "keys": {
+    "signing_key": "../keys/signing.pem",
+    "content_key": "../keys/content.key"
+  },
+  "providers": {
+    "timestamp": {
+      "type": "system"
+    },
+    "anchor": {
+      "type": "offline"
+    },
+    "registry": {
+      "type": "offline",
+      "verify_base_url": "https://certsig.com/verify"
+    },
+    "governance": {
+      "type": "require_authorization"
+    }
+  }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX VERIFY™ - Axiom Protocol Elite X Forensic Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0D0D0E, #1A1A1B);
+            font-family: 'Inter', sans-serif;
+        }
+        .dropzone {
+            transition: all 0.5s ease;
+        }
+        .dropzone.scanning {
+            border-color: #D4AF37;
+            background: rgba(26, 26, 27, 0.8);
+            animation: pulse 2s infinite;
+        }
+        .dropzone.verified {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+        .dropzone.idle:hover {
+            border-color: #D4AF37;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .spinner {
+            border: 4px solid rgba(212, 175, 55, 0.3);
+            border-top: 4px solid #D4AF37;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .bounce {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-center p-6">
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-bold tracking-tighter text-[#D4AF37] mb-2">APEX VERIFY™</h1>
+        <p class="text-gray-400 italic text-lg">Axiom Protocol Elite X Forensic Lab</p>
+        <p class="text-gray-500 text-sm mt-1">Zero-Trust Document Authentication</p>
+    </div>
+
+    <div id="dropzone" class="w-full max-w-2xl h-80 border-2 border-dashed border-gray-700 rounded-3xl flex flex-col items-center justify-center dropzone idle cursor-pointer">
+        <!-- Idle State -->
+        <div id="idle-content" class="text-center">
+            <div class="text-6xl mb-4">🛡️</div>
+            <p class="text-xl font-medium mb-2">Drop APEX Certified File Here</p>
+            <p class="text-sm text-gray-500">PDF, APX, or LedgerSkin formats accepted</p>
+        </div>
+
+        <!-- Scanning State -->
+        <div id="scanning-content" class="text-center hidden">
+            <div class="spinner mb-4"></div>
+            <p class="text-[#D4AF37] font-mono tracking-widest uppercase text-lg">Analyzing Forensic Layers...</p>
+            <p class="text-gray-400 text-sm mt-2">Checking cryptographic seals and batch integrity</p>
+        </div>
+
+        <!-- Verified State -->
+        <div id="verified-content" class="text-center hidden">
+            <div class="text-6xl mb-4 bounce">💎</div>
+            <h2 class="text-3xl font-bold text-green-500 mb-2">PURITY CONFIRMED</h2>
+            <p class="text-gray-400">Digital Seal Intact • Batch <span id="batch-id">APX-A96FE500</span></p>
+            <div class="mt-4 p-3 bg-gray-800 rounded-lg">
+                <p class="text-sm text-gray-300">APEX Purity Score: <span class="text-green-400 font-bold">98.7%</span></p>
+                <p class="text-xs text-gray-500 mt-1">All 12 forensic layers verified</p>
+            </div>
+            <div class="mt-3 p-3 bg-blue-900/20 border border-blue-500 rounded-lg">
+                <p class="text-sm text-blue-300 font-mono">⛓️ Blockchain Anchored</p>
+                <p class="text-xs text-gray-400 mt-1">Polygon Block: <span id="block-number">#58,247,891</span></p>
+                <p class="text-xs text-gray-400">TX: <span id="tx-hash">0x7f2a...9e4b</span></p>
+                <p class="text-xs text-gray-500 mt-1">Temporal Proof: 2026-01-12 12:00:00 UTC</p>
+            </div>
+            
+            <!-- TrueMark Mint Bridge -->
+            <div class="mt-4 p-4 bg-gradient-to-r from-purple-900/20 to-blue-900/20 border border-purple-500 rounded-lg">
+                <h4 class="text-purple-300 font-bold text-sm mb-2">🚀 TRUE-MARK MINT BRIDGE</h4>
+                <p class="text-xs text-gray-400 mb-3">Forensic layers verified. Ready for on-chain anchoring as NFT asset.</p>
+                
+                <div class="flex items-center justify-between mb-3">
+                    <div class="text-xs text-gray-300">
+                        <p>Mint Fee: <span class="text-green-400 font-bold">$15.00 + gas</span></p>
+                        <p>Royalty: <span class="text-yellow-400">5% creator + 2.5% platform</span></p>
+                    </div>
+                    <button class="px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold text-sm rounded-lg hover:from-purple-500 hover:to-blue-500 transition-all transform hover:scale-105">
+                        MINT AS TRUE-MARK NFT
+                    </button>
+                </div>
+                
+                <!-- Metadata Generation -->
+                <div class="pt-3 border-t border-purple-500/30">
+                    <p class="text-xs text-gray-400 mb-2">Step 1: Generate Mint-Ready Metadata</p>
+                    <button class="w-full px-3 py-2 bg-gray-700 text-gray-300 text-xs rounded hover:bg-gray-600 transition-all">
+                        📄 GENERATE METADATA PACKAGE
+                    </button>
+                    <p class="text-xs text-gray-500 mt-1">Creates JSON payload for TrueMark smart contract</p>
+                </div>
+                
+                <!-- Token ID Update -->
+                <div class="pt-3 border-t border-purple-500/30">
+                    <p class="text-xs text-gray-400 mb-2">Step 2: After Minting - Link Token ID</p>
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="0x..." class="flex-1 px-2 py-1 bg-gray-800 text-gray-300 text-xs rounded border border-gray-600" id="token-id-input">
+                        <button class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-500 transition-all">
+                            🔗 LINK NFT
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Updates PDF footer with blockchain token ID</p>
+                </div>
+                
+                <div class="mt-3 pt-3 border-t border-purple-500/30">
+                    <p class="text-xs text-gray-400">Dual Revenue Stream: APEX Service ($25) + TrueMark Asset ($15)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breached State -->
+        <div id="breached-content" class="text-center hidden">
+            <div class="text-6xl mb-4">🚨</div>
+            <h2 class="text-3xl font-bold text-red-500 mb-2">SECURITY BREACH DETECTED</h2>
+            <p class="text-gray-400">Document has been tampered with</p>
+            <div class="mt-4 p-3 bg-red-900/20 border border-red-500 rounded-lg">
+                <p class="text-sm text-red-300">APEX Purity Score: <span class="font-bold">12.3%</span></p>
+                <p class="text-xs text-gray-500 mt-1">Multiple layer breaches detected</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <p class="text-gray-500 text-sm">Powered by Axiom Protocol Elite X • GOAT-GOLD-2026 Standard</p>
+    </div>
+
+    <script>
+        const dropzone = document.getElementById('dropzone');
+        const idleContent = document.getElementById('idle-content');
+        const scanningContent = document.getElementById('scanning-content');
+        const verifiedContent = document.getElementById('verified-content');
+        const breachedContent = document.getElementById('breached-content');
+
+        let status = 'idle';
+
+        function setStatus(newStatus) {
+            status = newStatus;
+            dropzone.className = `w-full max-w-2xl h-80 border-2 border-dashed rounded-3xl flex flex-col items-center justify-center dropzone cursor-pointer ${newStatus}`;
+            
+            idleContent.classList.toggle('hidden', newStatus !== 'idle');
+            scanningContent.classList.toggle('hidden', newStatus !== 'scanning');
+            verifiedContent.classList.toggle('hidden', newStatus !== 'verified');
+            breachedContent.classList.toggle('hidden', newStatus !== 'breached');
+        }
+
+        dropzone.addEventListener('click', () => {
+            if (status === 'idle') {
+                // Simulate file selection
+                setStatus('scanning');
+                setTimeout(() => {
+                    // Simulate verification result (70% chance valid for demo)
+                    setStatus(Math.random() > 0.3 ? 'verified' : 'breached');
+                }, 3000);
+            }
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            if (status === 'idle') {
+                dropzone.classList.add('hover');
+            }
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('hover');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('hover');
+            if (status === 'idle' && e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                if (file.name.toLowerCase().endsWith('.pdf')) {
+                    setStatus('scanning');
+                    setTimeout(() => {
+                        // In production, this would call your verification API
+                        setStatus(Math.random() > 0.3 ? 'verified' : 'breached');
+                    }, 3000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

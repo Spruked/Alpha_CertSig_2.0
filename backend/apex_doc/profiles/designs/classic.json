@@ -1,0 +1,752 @@
+{
+  "schema_version": "axiom.classic_designs/1",
+  "version": "1.0.0",
+  "designs": [
+    {
+      "id": "heritage-ivory",
+      "name": "Heritage Ivory",
+      "purpose": "General achievement",
+      "orientation": "landscape",
+      "border": "guilloche",
+      "palette": {
+        "paper": "#FBF8EF",
+        "ink": "#1E2B45",
+        "accent": "#A8832F",
+        "muted": "#5C6475"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": true,
+      "nft_mat": "#1E2B45"
+    },
+    {
+      "id": "royal-navy",
+      "name": "Royal Navy",
+      "purpose": "Recognition",
+      "orientation": "landscape",
+      "border": "double_rule",
+      "palette": {
+        "paper": "#F7F5EE",
+        "ink": "#13294B",
+        "accent": "#B8913A",
+        "muted": "#4E5A6E"
+      },
+      "fonts": {
+        "title": "playfair-bold",
+        "organization": "cinzel",
+        "script": "pinyon",
+        "body": "cormorant",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 44,
+      "title_case": "title",
+      "title_tracking": 0.3,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#13294B"
+    },
+    {
+      "id": "emerald-laurel",
+      "name": "Emerald Laurel",
+      "purpose": "Awards",
+      "orientation": "landscape",
+      "border": "laurel",
+      "palette": {
+        "paper": "#F6F8F2",
+        "ink": "#1F4D36",
+        "accent": "#B08A3E",
+        "muted": "#5D6B60"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#1F4D36"
+    },
+    {
+      "id": "deco-noir",
+      "name": "Deco Noir",
+      "purpose": "Premium recognition",
+      "orientation": "landscape",
+      "border": "deco",
+      "palette": {
+        "paper": "#15171C",
+        "ink": "#E9DFC8",
+        "accent": "#C9A45C",
+        "muted": "#A89F8C",
+        "seal_ribbon": "#C9A45C"
+      },
+      "fonts": {
+        "title": "josefin",
+        "organization": "josefin-light",
+        "script": "great-vibes",
+        "body": "josefin-light",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 38,
+      "title_case": "upper",
+      "title_tracking": 4,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": false,
+      "background_rosette": false,
+      "nft_mat": "#0B0C0F"
+    },
+    {
+      "id": "burgundy-crest",
+      "name": "Burgundy Crest",
+      "purpose": "Membership",
+      "orientation": "landscape",
+      "border": "filigree",
+      "palette": {
+        "paper": "#FAF5EE",
+        "ink": "#5A1A24",
+        "accent": "#B48A44",
+        "muted": "#6E5A5A"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "alex-brush",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#5A1A24"
+    },
+    {
+      "id": "greek-academy",
+      "name": "Greek Academy",
+      "purpose": "Education",
+      "orientation": "landscape",
+      "border": "greek_key",
+      "palette": {
+        "paper": "#F5F6F3",
+        "ink": "#1F2F4A",
+        "accent": "#2F5D8C",
+        "muted": "#59647A"
+      },
+      "fonts": {
+        "title": "marcellus",
+        "organization": "marcellus",
+        "script": "pinyon",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 2,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#1F2F4A"
+    },
+    {
+      "id": "modern-slate",
+      "name": "Modern Slate",
+      "purpose": "Training",
+      "orientation": "landscape",
+      "border": "minimal",
+      "palette": {
+        "paper": "#FFFFFF",
+        "ink": "#22303C",
+        "accent": "#1F8A8A",
+        "muted": "#6A7782"
+      },
+      "fonts": {
+        "title": "montserrat-bold",
+        "organization": "montserrat",
+        "script": "alex-brush",
+        "body": "montserrat-light",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 36,
+      "title_case": "upper",
+      "title_tracking": 3,
+      "script_size": 54,
+      "seal": {
+        "style": "none",
+        "center": "star"
+      },
+      "texture": false,
+      "background_rosette": false,
+      "nft_mat": "#22303C"
+    },
+    {
+      "id": "old-world-diploma",
+      "name": "Old World Diploma",
+      "purpose": "Graduation",
+      "orientation": "landscape",
+      "border": "filigree",
+      "palette": {
+        "paper": "#F4EBD6",
+        "ink": "#3B2A1A",
+        "accent": "#8C6A2E",
+        "muted": "#6B5A44"
+      },
+      "fonts": {
+        "title": "blackletter",
+        "organization": "cinzel",
+        "script": "pinyon",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 48,
+      "title_case": "title",
+      "title_tracking": 0,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#3B2A1A"
+    },
+    {
+      "id": "sapphire-rope",
+      "name": "Sapphire Rope",
+      "purpose": "Achievement",
+      "orientation": "landscape",
+      "border": "rope",
+      "palette": {
+        "paper": "#F6F8FB",
+        "ink": "#1B3A6B",
+        "accent": "#2F64A8",
+        "muted": "#56657E"
+      },
+      "fonts": {
+        "title": "playfair-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "cormorant",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 42,
+      "title_case": "title",
+      "title_tracking": 0.3,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#1B3A6B"
+    },
+    {
+      "id": "champion-gold",
+      "name": "Champion Gold",
+      "purpose": "Sports",
+      "orientation": "landscape",
+      "border": "stars",
+      "palette": {
+        "paper": "#FFFDF6",
+        "ink": "#1A1A1A",
+        "accent": "#C9A227",
+        "muted": "#5B5B5B"
+      },
+      "fonts": {
+        "title": "montserrat-bold",
+        "organization": "montserrat",
+        "script": "alex-brush",
+        "body": "montserrat-light",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 3,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#1A1A1A"
+    },
+    {
+      "id": "graduate-portrait",
+      "name": "Graduate",
+      "purpose": "Graduation",
+      "orientation": "portrait",
+      "border": "double_rule",
+      "palette": {
+        "paper": "#FBF8F0",
+        "ink": "#1A2340",
+        "accent": "#A8832F",
+        "muted": "#5C6475"
+      },
+      "fonts": {
+        "title": "blackletter",
+        "organization": "cinzel",
+        "script": "pinyon",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "title",
+      "title_tracking": 0,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#1A2340"
+    },
+    {
+      "id": "rose-heritage",
+      "name": "Rose Heritage",
+      "purpose": "Family and heritage",
+      "orientation": "landscape",
+      "border": "scallop",
+      "palette": {
+        "paper": "#FCF7F5",
+        "ink": "#5B3A45",
+        "accent": "#B9857B",
+        "muted": "#8A6F74"
+      },
+      "fonts": {
+        "title": "cormorant-semibold",
+        "organization": "cormorant",
+        "script": "great-vibes",
+        "body": "cormorant",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 46,
+      "title_case": "title",
+      "title_tracking": 0.5,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#5B3A45"
+    },
+    {
+      "id": "precision-slate",
+      "name": "Precision",
+      "purpose": "Professional training",
+      "orientation": "landscape",
+      "border": "dots",
+      "palette": {
+        "paper": "#F7F9FA",
+        "ink": "#263646",
+        "accent": "#3A8FB7",
+        "muted": "#66788A"
+      },
+      "fonts": {
+        "title": "josefin",
+        "organization": "josefin-light",
+        "script": "alex-brush",
+        "body": "josefin-light",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 36,
+      "title_case": "upper",
+      "title_tracking": 3,
+      "script_size": 54,
+      "seal": {
+        "style": "none",
+        "center": "star"
+      },
+      "texture": false,
+      "background_rosette": false,
+      "nft_mat": "#263646"
+    },
+    {
+      "id": "forest-heritage",
+      "name": "Forest Heritage",
+      "purpose": "Service awards",
+      "orientation": "landscape",
+      "border": "rope",
+      "palette": {
+        "paper": "#F3F1E7",
+        "ink": "#23402F",
+        "accent": "#7A6A3A",
+        "muted": "#5E6457"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "pinyon",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#23402F"
+    },
+    {
+      "id": "ivory-portrait",
+      "name": "Ivory Classic",
+      "purpose": "General achievement",
+      "orientation": "portrait",
+      "border": "guilloche",
+      "palette": {
+        "paper": "#FBF8EF",
+        "ink": "#1E2B45",
+        "accent": "#A8832F",
+        "muted": "#5C6475"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 34,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": true,
+      "nft_mat": "#1E2B45"
+    },
+    {
+      "id": "crimson-award",
+      "name": "Crimson Award",
+      "purpose": "Awards",
+      "orientation": "landscape",
+      "border": "stars",
+      "palette": {
+        "paper": "#FFFBF7",
+        "ink": "#8E1B23",
+        "accent": "#C29A3B",
+        "muted": "#6D5050"
+      },
+      "fonts": {
+        "title": "playfair-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#5E1016"
+    },
+    {
+      "id": "midnight-gold",
+      "name": "Midnight Gold",
+      "purpose": "Premium recognition",
+      "orientation": "landscape",
+      "border": "guilloche",
+      "palette": {
+        "paper": "#0F1A2E",
+        "ink": "#EADFC3",
+        "accent": "#C8A55A",
+        "muted": "#A7A08C",
+        "seal_ribbon": "#C8A55A"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "cormorant",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": false,
+      "background_rosette": true,
+      "nft_mat": "#070D19"
+    },
+    {
+      "id": "chapel-light",
+      "name": "Chapel Light",
+      "purpose": "Church and ceremony",
+      "orientation": "portrait",
+      "border": "laurel",
+      "palette": {
+        "paper": "#FBFAF6",
+        "ink": "#3C3657",
+        "accent": "#A08A4E",
+        "muted": "#6F6A80"
+      },
+      "fonts": {
+        "title": "cormorant-semibold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "cormorant",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 40,
+      "title_case": "title",
+      "title_tracking": 0.5,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#3C3657"
+    },
+    {
+      "id": "copper-deco",
+      "name": "Copper Deco",
+      "purpose": "Arts and collectibles",
+      "orientation": "landscape",
+      "border": "deco",
+      "palette": {
+        "paper": "#F8F3EA",
+        "ink": "#2A2420",
+        "accent": "#A8653A",
+        "muted": "#6E6258"
+      },
+      "fonts": {
+        "title": "josefin",
+        "organization": "josefin-light",
+        "script": "great-vibes",
+        "body": "josefin-light",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 38,
+      "title_case": "upper",
+      "title_tracking": 4,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#2A2420"
+    },
+    {
+      "id": "arctic-minimal",
+      "name": "Arctic Minimal",
+      "purpose": "Workshops",
+      "orientation": "portrait",
+      "border": "minimal",
+      "palette": {
+        "paper": "#FFFFFF",
+        "ink": "#1E3442",
+        "accent": "#5BA4C7",
+        "muted": "#6E8592"
+      },
+      "fonts": {
+        "title": "montserrat-bold",
+        "organization": "montserrat",
+        "script": "alex-brush",
+        "body": "montserrat-light",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 32,
+      "title_case": "upper",
+      "title_tracking": 3,
+      "script_size": 54,
+      "seal": {
+        "style": "none",
+        "center": "star"
+      },
+      "texture": false,
+      "background_rosette": false,
+      "nft_mat": "#1E3442"
+    },
+    {
+      "id": "motor-club",
+      "name": "Motor Club",
+      "purpose": "Automotive",
+      "orientation": "landscape",
+      "border": "stripes",
+      "palette": {
+        "paper": "#FAFAF7",
+        "ink": "#161616",
+        "accent": "#B3261E",
+        "muted": "#555555"
+      },
+      "fonts": {
+        "title": "montserrat-bold",
+        "organization": "montserrat",
+        "script": "alex-brush",
+        "body": "montserrat-light",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 2,
+      "script_size": 54,
+      "seal": {
+        "style": "ribbon",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#161616"
+    },
+    {
+      "id": "botanical-sage",
+      "name": "Botanical Sage",
+      "purpose": "Family and heritage",
+      "orientation": "portrait",
+      "border": "laurel",
+      "palette": {
+        "paper": "#F5F7F1",
+        "ink": "#3E5243",
+        "accent": "#8A9A6B",
+        "muted": "#66705F"
+      },
+      "fonts": {
+        "title": "cormorant-semibold",
+        "organization": "cormorant",
+        "script": "pinyon",
+        "body": "cormorant",
+        "body_italic": "cormorant-italic"
+      },
+      "title_size": 40,
+      "title_case": "title",
+      "title_tracking": 0.5,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#3E5243"
+    },
+    {
+      "id": "plum-filigree",
+      "name": "Plum Filigree",
+      "purpose": "Recognition",
+      "orientation": "landscape",
+      "border": "filigree",
+      "palette": {
+        "paper": "#FAF6F8",
+        "ink": "#4A2546",
+        "accent": "#B08D57",
+        "muted": "#6F5A6C"
+      },
+      "fonts": {
+        "title": "cinzel-bold",
+        "organization": "cinzel",
+        "script": "great-vibes",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 1.0,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#4A2546"
+    },
+    {
+      "id": "executive-charcoal",
+      "name": "Executive Charcoal",
+      "purpose": "Business",
+      "orientation": "landscape",
+      "border": "greek_key",
+      "palette": {
+        "paper": "#F4F4F2",
+        "ink": "#2B2D31",
+        "accent": "#8A8F98",
+        "muted": "#5D6066"
+      },
+      "fonts": {
+        "title": "marcellus",
+        "organization": "marcellus",
+        "script": "pinyon",
+        "body": "garamond",
+        "body_italic": "garamond-italic"
+      },
+      "title_size": 40,
+      "title_case": "upper",
+      "title_tracking": 2,
+      "script_size": 54,
+      "seal": {
+        "style": "rosette",
+        "center": "star"
+      },
+      "texture": true,
+      "background_rosette": false,
+      "nft_mat": "#2B2D31"
+    }
+  ]
+}

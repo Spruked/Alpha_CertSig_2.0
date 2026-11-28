@@ -1,0 +1,4 @@
+Initial source: Spruked/APEX_2.0
+Commit: a963d4b3ad3d6150e6e814cda02064b2f5354f9e
+156 source files verified byte-identical; repository metadata omitted.
+Independent Alpha CertSig copy; no runtime Git dependency.

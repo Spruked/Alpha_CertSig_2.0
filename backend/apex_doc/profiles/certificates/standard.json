@@ -1,0 +1,105 @@
+{
+  "schema_version": "axiom.certificate_profile/1",
+  "profile_id": "standard",
+  "version": "1.1.0",
+  "classes": [
+    {
+      "code": "K",
+      "name": "Knowledge",
+      "licensable": false,
+      "palette": "knowledge"
+    },
+    {
+      "code": "H",
+      "name": "Heirloom",
+      "licensable": false,
+      "palette": "heirloom"
+    },
+    {
+      "code": "L",
+      "name": "Legacy",
+      "licensable": false,
+      "palette": "identity"
+    },
+    {
+      "code": "KL",
+      "name": "Licensable Knowledge",
+      "licensable": true,
+      "palette": "knowledge"
+    },
+    {
+      "code": "HL",
+      "name": "Licensable Heirloom",
+      "licensable": true,
+      "palette": "heirloom"
+    },
+    {
+      "code": "LL",
+      "name": "Licensable Legacy",
+      "licensable": true,
+      "palette": "identity"
+    },
+    {
+      "code": "C",
+      "name": "Custom Contract",
+      "licensable": false,
+      "palette": "asset"
+    }
+  ],
+  "retired_classes": {
+    "B": "Business classifications are excluded from the current taxonomy.",
+    "BL": "Business classifications are excluded from the current taxonomy."
+  },
+  "allowed_layer_counts": [
+    0,
+    3,
+    5,
+    7,
+    11,
+    13
+  ],
+  "default_layer_count": 13,
+  "default_frame_id": "frame-01-engraved-single-line",
+  "fields": [
+    {
+      "label": "Owner Name:",
+      "key": "owner",
+      "max_chars": 40
+    },
+    {
+      "label": "Web3 Wallet:",
+      "key": "wallet",
+      "max_chars": 45,
+      "optional": true
+    },
+    {
+      "label": "Object Class:",
+      "key": "certificate_class_name",
+      "max_chars": 40
+    },
+    {
+      "label": "Chain ID:",
+      "key": "chain_id",
+      "optional": true,
+      "max_chars": 24
+    },
+    {
+      "label": "IPFS Hash:",
+      "key": "ipfs_hash",
+      "max_chars": 23,
+      "optional": true
+    },
+    {
+      "label": "Issue Date:",
+      "key": "issue_date_utc"
+    },
+    {
+      "label": "{certificate_number_label}",
+      "key": "certificate_number"
+    },
+    {
+      "label": "Signature ID:",
+      "key": "sig_id"
+    }
+  ]
+}

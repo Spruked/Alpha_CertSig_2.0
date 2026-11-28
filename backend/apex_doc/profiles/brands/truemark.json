@@ -1,0 +1,67 @@
+{
+  "schema_version": "axiom.brand/1",
+  "brand_id": "truemark",
+  "version": "1.0.0",
+  "house_name": "TRUEMARK",
+  "certificate_prefix": "TM",
+  "registered_mark": true,
+  "subtitle": "CERTIFICATE OF AUTHENTICITY",
+  "certificate_number_label": "True Mark Certificate No:",
+  "verification_id_label": "TRUE MARK VERIFICATION ID",
+  "officer": "Bryan A Spruk, President and CEO, Pro Prime Series",
+  "pdf_author": "True Mark Mint",
+  "seal_text": [
+    "TRUEMARK",
+    "OFFICIAL"
+  ],
+  "assets_root": "../../assets",
+  "assets": {
+    "logo": "brands/truemark/logo.png",
+    "watermark_signature": "brands/truemark/tree_watermark_1200.png",
+    "watermark_compact": "brands/truemark/tree_watermark_512.png",
+    "seal": "brands/truemark/seal.png",
+    "seal_knockout_dark_background": true
+  },
+  "palette": {
+    "primary_blue": "#0F2E74",
+    "gold": "#DAA520",
+    "dark_slate": "#2F4F4F",
+    "brown": "#8B4513",
+    "parchment": "#F5F5DC",
+    "watermark": "#6B8E23"
+  },
+  "class_palettes": {
+    "knowledge": {
+      "primary_blue": "#155E9A",
+      "gold": "#1B9AAA",
+      "dark_slate": "#16425B",
+      "brown": "#155E75",
+      "parchment": "#F1FAFC",
+      "watermark": "#147D92"
+    },
+    "heirloom": {
+      "primary_blue": "#166534",
+      "gold": "#2F9E68",
+      "dark_slate": "#174B32",
+      "brown": "#166534",
+      "parchment": "#F1FBF4",
+      "watermark": "#21864B"
+    },
+    "identity": {
+      "primary_blue": "#542A78",
+      "gold": "#A979D1",
+      "dark_slate": "#38204F",
+      "brown": "#542A78",
+      "parchment": "#FAF3FF",
+      "watermark": "#7541A3"
+    },
+    "asset": {
+      "primary_blue": "#7A4E00",
+      "gold": "#C58A12",
+      "dark_slate": "#4A3410",
+      "brown": "#7A3E00",
+      "parchment": "#FFF8E6",
+      "watermark": "#A66A00"
+    }
+  }
+}
