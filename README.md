@@ -45,3 +45,6 @@ Calculator is illustrative until operator prices and discounts approved. Contrac
 
 ## Repository governance
 Main is the authoritative website branch after reconciliation. Both original histories are retained. Legacy Next.js and container files are not active and are removed from the merged tree. Do not independently develop conflicting long-lived branches. Deployment remains a separate, qualified action.
+
+## Development log
+See [DEVLOG.md](DEVLOG.md) for recent repository and deployment notes.

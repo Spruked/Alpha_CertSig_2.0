@@ -1,0 +1,246 @@
+.
+├── .github
+│   └── workflows
+│       └── website-qualification.yml
+├── .gitignore
+├── DEVLOG.md
+├── README.md
+├── backend
+│   ├── .gitignore
+│   ├── __init__.py
+│   ├── accounts.py
+│   ├── admin.py
+│   ├── apex_doc
+│   │   ├── LICENSE
+│   │   ├── README.md
+│   │   ├── SOURCE_PROVENANCE.txt
+│   │   ├── assets
+│   │   │   ├── ASSET_MANIFEST.json
+│   │   │   ├── brands
+│   │   │   │   └── truemark
+│   │   │   │       ├── logo.png
+│   │   │   │       ├── seal.png
+│   │   │   │       ├── tree_watermark_1200.png
+│   │   │   │       └── tree_watermark_512.png
+│   │   │   ├── fonts
+│   │   │   │   ├── alex-brush-400-normal.ttf
+│   │   │   │   ├── alex-brush-LICENSE.txt
+│   │   │   │   ├── cinzel-400-normal.ttf
+│   │   │   │   ├── cinzel-700-normal.ttf
+│   │   │   │   ├── cinzel-LICENSE.txt
+│   │   │   │   ├── cormorant-garamond-500-italic.ttf
+│   │   │   │   ├── cormorant-garamond-500-normal.ttf
+│   │   │   │   ├── cormorant-garamond-600-normal.ttf
+│   │   │   │   ├── cormorant-garamond-LICENSE.txt
+│   │   │   │   ├── eb-garamond-400-italic.ttf
+│   │   │   │   ├── eb-garamond-400-normal.ttf
+│   │   │   │   ├── eb-garamond-600-normal.ttf
+│   │   │   │   ├── eb-garamond-LICENSE.txt
+│   │   │   │   ├── great-vibes-400-normal.ttf
+│   │   │   │   ├── great-vibes-LICENSE.txt
+│   │   │   │   ├── josefin-sans-300-normal.ttf
+│   │   │   │   ├── josefin-sans-600-normal.ttf
+│   │   │   │   ├── josefin-sans-LICENSE.txt
+│   │   │   │   ├── marcellus-400-normal.ttf
+│   │   │   │   ├── marcellus-LICENSE.txt
+│   │   │   │   ├── montserrat-300-normal.ttf
+│   │   │   │   ├── montserrat-500-normal.ttf
+│   │   │   │   ├── montserrat-700-normal.ttf
+│   │   │   │   ├── montserrat-LICENSE.txt
+│   │   │   │   ├── pinyon-script-400-normal.ttf
+│   │   │   │   ├── pinyon-script-LICENSE.txt
+│   │   │   │   ├── playfair-display-400-italic.ttf
+│   │   │   │   ├── playfair-display-400-normal.ttf
+│   │   │   │   ├── playfair-display-700-normal.ttf
+│   │   │   │   ├── playfair-display-LICENSE.txt
+│   │   │   │   ├── unifrakturmaguntia-400-normal.ttf
+│   │   │   │   └── unifrakturmaguntia-LICENSE.txt
+│   │   │   └── frames
+│   │   │       ├── frame-01-engraved-single-line.svg
+│   │   │       ├── frame-02-engraved-double-line.svg
+│   │   │       ├── frame-03-heavy-forensic-border.svg
+│   │   │       ├── frame-04-micro-engraved-pattern.svg
+│   │   │       ├── frame-05-triple-layer-forensic-border.svg
+│   │   │       ├── frame-06-archival-document-border.svg
+│   │   │       ├── frame-07-antiquarian-scroll-border.svg
+│   │   │       ├── frame-08-diplomatic-border.svg
+│   │   │       ├── frame-09-federal-style-block-border.svg
+│   │   │       ├── frame-10-ornate-corner-flourish.svg
+│   │   │       ├── frame-11-minimal-tech-border.svg
+│   │   │       ├── frame-12-thin-line-precision-border.svg
+│   │   │       ├── frame-13-geometric-lattice.svg
+│   │   │       ├── frame-14-circuit-style-border.svg
+│   │   │       ├── frame-15-hex-grid-border.svg
+│   │   │       ├── frame-16-matrix-style-border.svg
+│   │   │       ├── frame-17-precision-dot-grid.svg
+│   │   │       ├── frame-18-angular-tech-frame.svg
+│   │   │       ├── frame-19-minimal-double-tech.svg
+│   │   │       ├── frame-20-orb-style-glyph-border.svg
+│   │   │       ├── frame-21-floral-corners.svg
+│   │   │       ├── frame-22-victorian-border.svg
+│   │   │       ├── frame-23-scrollwork-border.svg
+│   │   │       ├── frame-24-art-deco-border.svg
+│   │   │       ├── frame-25-filigree-border.svg
+│   │   │       ├── frame-26-royal-crest-border.svg
+│   │   │       ├── frame-27-laurel-border.svg
+│   │   │       ├── frame-28-ribbon-border.svg
+│   │   │       ├── frame-29-crest-corner-border.svg
+│   │   │       ├── frame-30-decorative-diamond-border.svg
+│   │   │       ├── frame-31-heavy-double-frame.svg
+│   │   │       ├── frame-32-thick-engraved-border.svg
+│   │   │       ├── frame-33-institutional-border.svg
+│   │   │       ├── frame-34-gothic-border.svg
+│   │   │       ├── frame-35-royal-heavy-border.svg
+│   │   │       ├── frame-36-elite-crest-border.svg
+│   │   │       ├── frame-37-heavy-ribbon-border.svg
+│   │   │       ├── frame-38-thick-lattice-border.svg
+│   │   │       ├── frame-39-heavy-diamond-border.svg
+│   │   │       ├── frame-40-elite-micro-engraved-border.svg
+│   │   │       ├── frame-41-ultra-thin-border.svg
+│   │   │       ├── frame-42-minimal-corners.svg
+│   │   │       ├── frame-43-dot-corner-border.svg
+│   │   │       ├── frame-44-line-break-border.svg
+│   │   │       ├── frame-45-soft-corner-border.svg
+│   │   │       ├── frame-46-thin-double-line.svg
+│   │   │       ├── frame-47-minimal-box.svg
+│   │   │       ├── frame-48-light-grid.svg
+│   │   │       ├── frame-49-soft-lattice.svg
+│   │   │       └── frame-50-minimal-glyph-border.svg
+│   │   ├── axiom
+│   │   │   ├── __init__.py
+│   │   │   ├── __main__.py
+│   │   │   ├── chain.py
+│   │   │   ├── config.py
+│   │   │   ├── core.py
+│   │   │   ├── crypto.py
+│   │   │   ├── errors.py
+│   │   │   ├── forensic_modules.py
+│   │   │   ├── frame_catalog.py
+│   │   │   ├── identifiers.py
+│   │   │   ├── layer_profiles.py
+│   │   │   ├── providers
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── base.py
+│   │   │   │   ├── governance.py
+│   │   │   │   ├── network.py
+│   │   │   │   ├── timestamp.py
+│   │   │   │   └── vault.py
+│   │   │   ├── render
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── classic.py
+│   │   │   │   ├── images.py
+│   │   │   │   ├── ornament.py
+│   │   │   │   └── renderer.py
+│   │   │   └── versions.py
+│   │   ├── examples
+│   │   │   ├── classic.recipients.csv
+│   │   │   ├── classic.request.json
+│   │   │   ├── classic.template.json
+│   │   │   ├── demonstration.request.json
+│   │   │   └── truemark.config.json
+│   │   ├── legacy
+│   │   │   └── apex_v1
+│   │   │       ├── APEX_TRUEMARK_ECOSYSTEM.md
+│   │   │       ├── LEGACY.md
+│   │   │       ├── README.md
+│   │   │       ├── README_ECOMMERCE.md
+│   │   │       ├── TRUEMARK_INTEGRATION.md
+│   │   │       ├── apex_cli.py
+│   │   │       ├── apex_protocol
+│   │   │       │   ├── apex_core.py
+│   │   │       │   ├── apex_sealer.py
+│   │   │       │   ├── batch_conductor.py
+│   │   │       │   ├── pricing_tiers.py
+│   │   │       │   └── verification
+│   │   │       │       └── tamper_detector.py
+│   │   │       ├── api
+│   │   │       │   ├── auth.py
+│   │   │       │   ├── batch.py
+│   │   │       │   ├── cart.py
+│   │   │       │   ├── checkout.py
+│   │   │       │   ├── config.py
+│   │   │       │   ├── database.py
+│   │   │       │   ├── main.py
+│   │   │       │   ├── products.py
+│   │   │       │   └── truemark.py
+│   │   │       ├── demo_ecommerce.py
+│   │   │       ├── demo_workflow.py
+│   │   │       ├── generate_test_forgery.py
+│   │   │       ├── generate_truemark_metadata.py
+│   │   │       ├── mint_callback.py
+│   │   │       ├── requirements.txt
+│   │   │       ├── setup_apex.py
+│   │   │       ├── static
+│   │   │       │   └── js
+│   │   │       │       └── marketplace.js
+│   │   │       ├── verification_portal.html
+│   │   │       └── workers
+│   │   │           └── apex_worker
+│   │   │               └── location
+│   │   │                   └── apex_executor.py
+│   │   ├── profiles
+│   │   │   ├── brands
+│   │   │   │   ├── axiom-neutral.json
+│   │   │   │   └── truemark.json
+│   │   │   ├── certificates
+│   │   │   │   └── standard.json
+│   │   │   └── designs
+│   │   │       └── classic.json
+│   │   ├── pyproject.toml
+│   │   ├── pytest.ini
+│   │   ├── requirements.txt
+│   │   └── tests
+│   │       └── test_engine.py
+│   ├── app
+│   │   ├── __init__.py
+│   │   ├── demo.py
+│   │   └── main.py
+│   ├── finance.py
+│   ├── requirements-dev.txt
+│   ├── requirements.txt
+│   ├── test_accounts.py
+│   ├── test_finance.py
+│   └── tests
+│       ├── test_api.py
+│       └── test_unified_routes.py
+├── docs
+│   ├── operator-installment-agreement-DRAFT.md
+│   └── operator-program.md
+├── frontend
+│   ├── .gitignore
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── prerender.mjs
+│   ├── public
+│   │   ├── account-style.css
+│   │   ├── alpha-crest.png
+│   │   ├── alphacertsig-logo.png
+│   │   └── operator-manual-cover.png
+│   ├── src
+│   │   ├── App.tsx
+│   │   ├── Home.tsx
+│   │   ├── Layout.tsx
+│   │   ├── NotFound.tsx
+│   │   ├── Page.tsx
+│   │   ├── Studio.jsx
+│   │   ├── components
+│   │   │   └── Calculator.tsx
+│   │   ├── entry-client.tsx
+│   │   ├── entry-server.tsx
+│   │   ├── globals.css
+│   │   └── lib
+│   │       ├── catalog.ts
+│   │       ├── content.tsx
+│   │       ├── finance.d.mts
+│   │       ├── finance.mjs
+│   │       └── retained.tsx
+│   ├── tests
+│   │   ├── finance.test.mjs
+│   │   └── site-audit.mjs
+│   ├── tsconfig.json
+│   └── vite.config.js
+└── public
+    ├── alpha-crest.png
+    ├── alphacertsig-logo.png
+    └── operator-manual-cover.png
